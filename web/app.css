@@ -68,21 +68,18 @@ html, body {
 .screen.pixel canvas { display: block; }
 .screen.pixel img { display: none; }
 /* ============================================================ screen-only mode
-   Hides the bezel and fills the viewport with the G1000/GNS display.
-   Toggled via the "Screen only" option in the settings bar. */
+   Hides the housing and fills the visible area with the display.
+   Position and size of each screen are set in fit() (one or two units). */
 body.screen-only { background: #000; }
 body.screen-only .screen {
   position: fixed !important;
-  left: 0 !important;
-  top: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-body.screen-only .screen img { object-fit: contain !important; }
-body.screen-only .panel { transform: none !important; }   
+body.screen-only .screen img,
+body.screen-only .screen canvas { object-fit: contain !important; }
+body.screen-only .screen .glass { display: none; }
+body.screen-only .panel { transform: none !important; }
 /* one or two instruments inside #bezel */
 .panel { position: absolute; transform-origin: 0 0; touch-action: none; }
 .screen .glass {
