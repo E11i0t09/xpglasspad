@@ -760,10 +760,16 @@ function makeKnob(it, id) {
   e.addEventListener('pointerup', end);
   e.addEventListener('pointercancel', end);
 
-  // mouse wheel (desktop testing): plain wheel = outer, shift+wheel = inner
+  // mouse wheel: over the small (inner) knob = inner, over the ring = outer; shift+wheel always = inner
   e.addEventListener('wheel', (ev) => {
     ev.preventDefault();
-    const part = dual && ev.shiftKey ? 'inner' : 'outer';
+    let part = 'outer';
+    if (dual) {
+      const [cx, cy] = centre();
+      const scale = currentScale * parseFloat(e.closest('.panel')?.dataset.k || 1);
+      const d = Math.hypot(ev.clientX - cx, ev.clientY - cy) / scale;
+      part = ev.shiftKey || d <= it.ri * 1.12 ? 'inner' : 'outer';
+    }
     const dir = ev.deltaY < 0 ? 0 : 1;
     queueStep(cmds(part)[dir]); turnVisual(part, dir ? -DETENT : DETENT); click(.55);
   }, { passive: false });

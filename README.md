@@ -33,6 +33,9 @@ Captured from the running app with the live X-Plane 12 screen (default Cessna 17
 - **Dual knobs** – circle on the outer ring for the large knob, in the centre for the
   small knob, tap to push. G1000 RANGE knob: hold + drag = joystick pan
 - **Key hold** – e.g. hold CLR for the default map
+- **GNS 530 + GNS 430 together** – side by side in landscape, stacked like in the panel in portrait
+- **Key lighting & night look** – key legends glow with the cockpit dimmer, the bezel darkens at night; unlit without avionics power
+- **Real display pixels** (option) – the GNS screen at the resolution of the real unit
 - Runs in Safari – add it to the Home Screen for a full-screen app. No App Store,
   no extra software on the tablet
 - Works with Laminar's default aircraft and add-ons that use the built-in G1000/GNS
@@ -58,7 +61,8 @@ PC and tablet must be on the same network.
 | Dual knob | circle on outer ring = large knob · circle in centre = small knob · tap = push |
 | G1000 RANGE | circle = zoom · tap = push pan · hold + drag = pan |
 | GNS RNG | upper / lower half of the rocker |
-| Menu | small bar at the top centre: pick device, click sound, AP keys, stats |
+| Mouse wheel | over the small knob = small knob · over the ring = large knob (Shift + wheel = small knob) |
+| Menu | MENU key at the bottom left of each unit: pick device, click sound, AP keys, key lighting, stats |
 
 ## Settings – `XPGlassPad/config.ini`
 | Key | Default | Meaning |

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1
+- Fix: mouse wheel on the dual knobs (GNS 530/430, G1000) now turns the knob under the pointer – small knob = inner, ring = outer. Before, the wheel always turned the outer knob (inner only with Shift). Touch input was not affected.
+- README: MENU key position, mouse wheel
+
 ## v1.1.0
 - New: GNS 530 + GNS 430 shown together (landscape side by side, portrait stacked like in the panel)
 - New: option "Real display pixels" for the GNS (native 320x234 / 240x128 look)

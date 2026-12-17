@@ -10,8 +10,9 @@ INSTALL
 CONTROLS
   Key        tap = press, hold > 0.5 s = press and hold (e.g. CLR = default map)
   Dual knob  circle on outer ring = large knob, circle in centre = small knob, tap = push
+  Mouse      wheel over the small knob = small knob, over the ring = large knob
   RANGE      circle = zoom, tap = push pan, hold + drag = pan (G1000)
-  Menu       small bar at the top centre
+  Menu       MENU key at the bottom left of each unit
 
 SETTINGS      config.ini
 DIAGNOSTICS   http://<PC-IP>:8090/api/status   and  "XPGlassPad:" lines in Log.txt
