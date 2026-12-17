@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2.0
+- New: support for the 4th generation iPad and other devices with iOS 10. Safari 10 has no Pointer Events, so keys, knobs, rocker, MENU key and menu now fall back to touch events. Contributed by [ausskim](https://github.com/ausskim) (pull request #1).
+- New: option "Hide bezel" shows only the display, filling the tablet screen. Tap the screen three times to open the menu. Contributed by ausskim.
+- Hide bezel also works with GNS 530 + 430 together: in portrait the two displays are stacked, in landscape side by side.
+- Fix: the mouse wheel fix from v1.1.1 used syntax that Safari 10 cannot read, so the app stayed black on iOS 10. Rewritten.
+- Fix: blocking page scroll on touch no longer affects the menu, so the lighting slider can be dragged again.
+- README: Hide bezel, iPad 4 note, Contributors section, terms for contributions. THIRD_PARTY_NOTICES now names the correct license (CC BY-NC-SA 4.0).
+
 ## v1.1.1
 - Fix: mouse wheel on the dual knobs (GNS 530/430, G1000) now turns the knob under the pointer – small knob = inner, ring = outer. Before, the wheel always turned the outer knob (inner only with Shift). Touch input was not affected.
 - README: MENU key position, mouse wheel
