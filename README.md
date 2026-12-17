@@ -1,6 +1,6 @@
 # XPGlassPad
 
-**Turn your iPad (or any tablet) into a touch bezel for the X-Plane 12 G1000 and GNS 430/530 — no popups, no second monitor.**
+**Turn your iPad (or any tablet) into a touch bezel for the X-Plane 12 G1000 and GNS 430/530. No popups, no second monitor.**
 
 > **Free community project – not for sale.** Free to use for everyone, including companies and flight schools. See [License](#license).
 
@@ -10,12 +10,12 @@
 
 XPGlassPad is a small X-Plane 12 plugin plus a web app. The plugin reads the real
 screen of the built-in avionics straight from the simulator and streams it to your
-tablet. You fly the bezel around it — keys, dual concentric knobs, softkeys — by touch.
-Optionall you can hide the bezel and use the entire screen estate for the G1000 PFD or MFD.
+tablet. You fly the bezel around it by touch: keys, dual concentric knobs, softkeys.
+If you prefer, you can hide the bezel and use the whole tablet screen for the display.
 
-> Tested on Windows / macOS 27 / X-Plane 12.4 with iPad (including 4th Gen) and iPhone. Linux build is made
-> automatically by GitHub Actions but have not been tested yet — feedback very welcome.
-> The Hide Bezel feature was tested for G1000 PFD and MFD only.
+> Tested on Windows and macOS 27 with X-Plane 12.4, on iPad (including the 4th generation
+> iPad with iOS 10.3.3) and iPhone. The Linux build is made automatically by GitHub Actions
+> but has not been tested yet. Feedback is very welcome.
 
 ## Screenshots
 
@@ -23,41 +23,38 @@ Captured from the running app with the live X-Plane 12 screen (default Cessna 17
 
 | GNS 530 | GNS 430 |
 |---|---|
-| ![GNS 530 bezel with the live X-Plane moving map](screenshots/gns530.jpg) | ![GNS 430 bezel with the live X-Plane nav page](screenshots/gns430.jpg) | 
-<img width="4032" height="3024" alt="No Bezel on Safari 10" src="https://github.com/user-attachments/assets/f4896d6c-5010-40d6-95f9-dc98720f72b7" />
-
-<img width="4032" height="3024" alt="Hide Bezel on Menu" src="https://github.com/user-attachments/assets/9709e2de-0bbd-466e-be15-5bdb057e1a89" />
-<img width="4032" height="3024" alt="No Bezel on Home Screen" src="https://github.com/user-attachments/assets/e4c0c0ae-970a-4a1a-8680-cdaf4e009b9a" />
-See screenshots/G1000_HideBezel.mp4 to see the drawing speed on iPad 4.
+| ![GNS 530 bezel with the live X-Plane moving map](screenshots/gns530.jpg) | ![GNS 430 bezel with the live X-Plane nav page](screenshots/gns430.jpg) |
 
 ## Features
-- **Automatic device detection** – the plugin asks X-Plane which avionics the loaded
+- **Automatic device detection.** The plugin asks X-Plane which avionics the loaded
   aircraft uses and the tablet shows the matching unit:
   G1000 PFD 1 / PFD 2 / MFD, GNS 530 #1/#2, GNS 430 #1/#2
-- **Real screen, no popups** – captured directly from the device's own render target,
+- **Real screen, no popups.** Captured directly from the device's own render target,
   independent of your camera view
 - **Hand-drawn bezels** modelled on the real units, with a slightly used look
-- Bezel can be hidden for those who want to combine true hardware controls as in https://github.com/opiopan/simhid-g1000
-  Triple tap to display the menu. (screenshots/
-- **Dual knobs** – circle on the outer ring for the large knob, in the centre for the
-  small knob, tap to push. G1000 RANGE knob: hold + drag = joystick pan
-- **Key hold** – e.g. hold CLR for the default map
-- **GNS 530 + GNS 430 together** – side by side in landscape, stacked like in the panel in portrait
-- **Key lighting & night look** – key legends glow with the cockpit dimmer, the bezel darkens at night; unlit without avionics power
-- **Real display pixels** (option) – the GNS screen at the resolution of the real unit
-- Runs in Safari – add it to the Home Screen for a full-screen app. No App Store,
+- **Dual knobs.** Circle on the outer ring for the large knob, in the centre for the
+  small knob, tap to push. G1000 RANGE knob: hold and drag to pan
+- **Key hold**, for example hold CLR for the default map
+- **GNS 530 + GNS 430 together:** side by side in landscape, stacked like in the panel in portrait
+- **Key lighting and night look.** Key legends glow with the cockpit dimmer and the bezel darkens at night. Unlit without avionics power
+- **Real display pixels** (option): the GNS screen at the resolution of the real unit
+- **Hide bezel** (option): only the display, filling the tablet. Useful together with real
+  hardware controls such as [simhid-g1000](https://github.com/opiopan/simhid-g1000).
+  Tap the screen three times to open the menu
+- Runs in Safari. Add it to the Home Screen for a full screen app. No App Store,
   no extra software on the tablet
+- Also runs on older iPads with iOS 10, such as the 4th generation iPad. Add it to the Home Screen
+  and start it from there. ausskim recommends a Lightning cable connection for a quicker response
 - Works with Laminar's default aircraft and add-ons that use the built-in G1000/GNS
-- Works with a 32-bit Gen 4 iPad running iPadOS 10.3.3. Connect with a lightening cable for quicker response. From Safari share menu, choose Add to Home Screen and launch from the home screen.
 
 ## Install
 1. Download the latest `XPGlassPad-vX.Y.Z.zip` from
    [Releases](../../releases).
 2. Extract it so you get `X-Plane 12/Resources/plugins/XPGlassPad/`.
-3. Start X-Plane. Windows may ask about the firewall – allow *private networks*.
+3. Start X-Plane. If Windows asks about the firewall, allow *private networks*.
 4. Look in `X-Plane 12/Log.txt` for a line like
    `XPGlassPad: open on iPad:  http://192.168.1.20:8090/`
-5. Open that address in Safari on your tablet → Share → *Add to Home Screen*.
+5. Open that address in Safari on your tablet, then Share > *Add to Home Screen*.
 
 PC and tablet must be on the same network.
 
@@ -72,14 +69,15 @@ PC and tablet must be on the same network.
 | G1000 RANGE | circle = zoom · tap = push pan · hold + drag = pan |
 | GNS RNG | upper / lower half of the rocker |
 | Mouse wheel | over the small knob = small knob · over the ring = large knob (Shift + wheel = small knob) |
-| Menu | MENU key at the bottom left of each unit: pick device, click sound, AP keys, key lighting, stats |
+| Menu | MENU key at the bottom left of each unit: pick device, click sound, AP keys, key lighting, hide bezel, stats |
+| Menu with hidden bezel | tap the screen three times |
 
-## Settings – `XPGlassPad/config.ini`
+## Settings in `XPGlassPad/config.ini`
 | Key | Default | Meaning |
 |---|---|---|
 | `port` | 8090 | port the tablet connects to |
 | `fps` | 20 | max frames per second per display |
-| `jpeg_quality` | 80 | 30–95 |
+| `jpeg_quality` | 80 | 30 to 95 |
 | `readback` | pbo | `pbo` = asynchronous (easier on FPS) · `sync` = direct |
 | `watch_timeout` | 3 | seconds without a tablet before capturing pauses |
 
@@ -100,7 +98,7 @@ Capturing only runs while a tablet is actually watching a display.
 - A small embedded HTTP server ([cpp-httplib](https://github.com/yhirose/cpp-httplib))
   serves the web app, `/api/status`, `/frame/<device>` (long-poll JPEG) and `/api/cmd`.
 - Bezel input is executed as normal X-Plane commands (`sim/GPS/g1000n1_*`,
-  `sim/GPS/g430n1_*`, …) on the main thread.
+  `sim/GPS/g430n1_*` and so on) on the main thread.
 
 ## Build from source
 ```bash
@@ -113,15 +111,21 @@ release ZIP. UI development without X-Plane: `python3 tools/mock.py web pfd1,mfd
 
 ## License
 
-© E11i0t09 – licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE).
+© E11i0t09 and contributors (see [Contributors](#contributors)). Licensed under
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE).
 
-**Additional permission:** anyone – including companies, schools and flight schools – may download and use XPGlassPad free of charge, also in a commercial environment (e.g. training, simulators, operations).
+**Additional permission:** anyone, including companies, schools and flight schools, may download and use XPGlassPad free of charge, also in a commercial environment such as training, simulators or operations.
 
 **Not allowed** without written permission: selling or renting it, bundling it with paid products or services, charging for downloads, or distributing modified versions commercially.
 
 You may share and adapt it non-commercially, as long as you give appropriate credit and share your changes under the same license. Copies of v1.0.0 obtained before 21 October 2026 were licensed under CC BY 4.0.
 
-Bundled third-party code keeps its own license – see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Contributions (pull requests) are accepted under the same terms: CC BY-NC-SA 4.0 together with the additional permission above.
+
+Bundled third-party code keeps its own license, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Garmin, G1000, GNS 430 and GNS 530 are trademarks of Garmin Ltd. X-Plane is a trademark
 of Laminar Research. This is an independent fan project, not affiliated with or endorsed by either.
+
+## Contributors
+- [ausskim](https://github.com/ausskim): support for the 4th generation iPad (iOS 10, no Pointer Events) and the *Hide bezel* option (v1.2.0)
