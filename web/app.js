@@ -34,7 +34,7 @@ const T = DE ? {
   menuKey: 'MENU', sound: 'Click sound', ap: 'AP keys (G1000)', auto: 'Pick device automatically', menu: 'Menu',
   dual: 'GNS 530 + 430 together', pixel: 'Real display pixels (GNS)',
   lightAuto: 'Key lighting from the sim', lightMan: 'Manual lighting',
-  screenOnly: 'Hide Bezel',
+  screenOnly: 'Hide bezel',
 };
 
 const opts = loadOpts();
@@ -607,7 +607,7 @@ function makeKey(it, id) {
     const cancel = () => e.classList.remove('down');
     e.addEventListener(hasPointer ? 'pointerdown' : 'touchstart', down);
     e.addEventListener(hasPointer ? 'pointerup' : 'touchend', up);
-    e.addEventListener(hasPointer ? 'pointercancel' : 'touchcancel', cancel);   
+    e.addEventListener(hasPointer ? 'pointercancel' : 'touchcancel', cancel);
     return e;
   }
   e.addEventListener(hasPointer ? 'pointerdown' : 'touchstart', (ev) => {
@@ -735,7 +735,7 @@ function makeKnob(it, id) {
       st.panTimer = setTimeout(() => { if (st && st.moved < 8) { st.pan = true; e.classList.add('pushed'); click(.6); } }, 380);
     }
   });
- 
+
   // Factored out to handle both pointermove and touchmove.
   const handleMove = (coord) => {
     if (!st) return;
@@ -769,7 +769,7 @@ function makeKnob(it, id) {
   };
 
   if (hasPointer) e.addEventListener('pointermove', (ev) => handleMove(ev));
-  else e.addEventListener('touchmove', (ev) => { ev.preventDefault(); handleMove(ev.touches[0]); }, { passive: false });   
+  else e.addEventListener('touchmove', (ev) => { ev.preventDefault(); handleMove(ev.touches[0]); }, { passive: false });
 
   const end = () => {
     if (!st) return;
@@ -792,7 +792,8 @@ function makeKnob(it, id) {
     let part = 'outer';
     if (dual) {
       const [cx, cy] = centre();
-      const scale = currentScale * parseFloat(e.closest('.panel')?.dataset.k || 1);
+      const pnl = e.closest('.panel');
+      const scale = currentScale * parseFloat((pnl && pnl.dataset.k) || 1);
       const d = Math.hypot(ev.clientX - cx, ev.clientY - cy) / scale;
       part = ev.shiftKey || d <= it.ri * 1.12 ? 'inner' : 'outer';
     }
@@ -806,11 +807,19 @@ function makeKnob(it, id) {
 let currentScale = 1;
 function fit() {
   if (opts.screenOnly) {
+    // display only: each screen gets its own part of the visible area
+    // (two units: above each other in portrait, side by side in landscape)
     currentScale = 1;
     $('#bezel').style.transform = 'none';
-    const scr = document.querySelector('.screen');
-    if (scr && /iPad/.test(navigator.userAgent) && !window.navigator.standalone) {
-      scr.style.setProperty('height', window.innerHeight + 'px', 'important');
+    const scr = document.querySelectorAll('.screen');
+    const vw = window.innerWidth, vh = window.innerHeight, n = scr.length || 1;
+    const stack = n > 1 && portrait();
+    for (let i = 0; i < scr.length; i++) {
+      const st = scr[i].style;
+      st.left = (stack ? 0 : (vw / n) * i) + 'px';
+      st.top = (stack ? (vh / n) * i : 0) + 'px';
+      st.width = (stack ? vw : vw / n) + 'px';
+      st.height = (stack ? vh / n : vh) + 'px';
     }
     return;
   }
@@ -1101,7 +1110,7 @@ document.addEventListener(hasPointer ? 'pointerdown' : 'touchstart', keepAwake);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('gesturechange', (e) => e.preventDefault());
-document.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', (e) => { if (!(e.target.closest && e.target.closest('#bar'))) e.preventDefault(); }, { passive: false });
 let lastTouchEnd = 0;
 document.addEventListener('touchend', (e) => { const n = Date.now(); if (n - lastTouchEnd < 350) e.preventDefault(); lastTouchEnd = n; }, { passive: false });
 document.addEventListener('dblclick', (e) => e.preventDefault());
